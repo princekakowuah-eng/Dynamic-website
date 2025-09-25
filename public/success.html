@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><title>Payment Successful — GlowUp GH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/></head>
+<body class="center">
+  <h1>Thank you! Your payment was successful.</h1>
+  <p>Order reference: <span id="ref"></span></p>
+  <a href="index.html">Continue shopping</a>
+<script>
+  const qp=new URLSearchParams(location.search);
+  document.getElementById('ref').textContent=qp.get('ref')||'N/A';
+  localStorage.removeItem('cart');
+</script>
+</body></html>

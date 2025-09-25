@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: glowup-gh
+    env: docker
+    plan: starter
+    healthCheckPath: /
+    autoDeploy: true

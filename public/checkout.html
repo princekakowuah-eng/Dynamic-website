@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Checkout — GlowUp GH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <a class="logo" href="index.html">GlowUp <span>GH</span></a>
+    </div>
+  </header>
+
+  <main class="container checkout">
+    <section class="checkout-form">
+      <h1>Checkout</h1>
+      <form id="checkout-form">
+        <div class="grid-2">
+          <label>First name <input required name="firstName"/></label>
+          <label>Last name <input required name="lastName"/></label>
+        </div>
+        <label>Email <input required type="email" name="email"/></label>
+        <label>Phone (Mobile Money) <input required name="phone" placeholder="e.g., 024XXXXXXX"/></label>
+        <label>Address <input required name="address"/></label>
+        <div class="grid-2">
+          <label>City <input required name="city" value="Accra"/></label>
+          <label>Country <input required name="country" value="Ghana"/></label>
+        </div>
+
+        <fieldset class="payment-methods">
+          <legend>Payment method</legend>
+          <label><input type="radio" name="payMethod" value="paystack_momo" checked/> Mobile Money (Paystack)</label>
+          <label><input type="radio" name="payMethod" value="flutterwave_momo"/> Mobile Money (Flutterwave)</label>
+          <label><input type="radio" name="payMethod" value="paystack_card"/> Card (Paystack)</label>
+          <label><input type="radio" name="payMethod" value="expresspay"/> ExpressPay (MoMo & Cards)</label>
+          <!-- <label><input type="radio" name="payMethod" value="mtn_momo_direct"/> MTN MoMo (Direct API)</label> -->
+        </fieldset>
+
+        <label>MoMo Network
+          <select name="network">
+            <option value="MTN">MTN</option>
+            <option value="VODAFONE">Telecel/Vodafone</option>
+            <option value="TIGO">AirtelTigo</option>
+          </select>
+        </label>
+
+        <div class="checkout-summary">
+          <div>Items: <span id="summary-items">0</span></div>
+          <div>Subtotal: <strong id="summary-subtotal">GH₵0.00</strong></div>
+          <div>Shipping: <strong id="summary-shipping">GH₵15.00</strong></div>
+          <div>Total: <strong id="summary-total">GH₵0.00</strong></div>
+        </div>
+
+        <button class="btn primary" type="submit">Pay Now</button>
+      </form>
+      <p class="note">You’ll be redirected to a secure payment page or see a secure pop‑up, depending on the method.</p>
+    </section>
+  </main>
+
+  <!-- Paystack Inline v2 -->
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <!-- Flutterwave Checkout v3 -->
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/paystack.js"></script>
+  <script src="assets/js/flutterwave.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>
